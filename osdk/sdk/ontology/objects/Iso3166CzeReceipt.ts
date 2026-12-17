@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryProcedure } from './MarketEntryProcedure.js';
+import type { Iso3166CzeSchemeEntry } from './Iso3166CzeSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceRegistryEntry {
+export namespace Iso3166CzeReceipt {
   export type PropertyKeys =
-    | 'auditTrailCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLocked'
-    | 'lastUpdated'
-    | 'registryKey'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly trackedProcedures: MarketEntryProcedure.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166CzeSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditTrailCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditTrailCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace ComplianceRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace ComplianceRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsLocked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLocked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ReceiptId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistryKey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registryKey: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace ComplianceRegistryEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceRegistryEntry, ComplianceRegistryEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166CzeReceipt, Iso3166CzeReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRegistryEntry.Props = keyof ComplianceRegistryEntry.Props,
-  > = $Osdk.Instance<ComplianceRegistryEntry, OPTIONS, K>;
+    K extends keyof Iso3166CzeReceipt.Props = keyof Iso3166CzeReceipt.Props,
+  > = $Osdk.Instance<Iso3166CzeReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceRegistryEntry.Props = keyof ComplianceRegistryEntry.Props,
+    K extends keyof Iso3166CzeReceipt.Props = keyof Iso3166CzeReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceRegistryEntry extends $ObjectTypeDefinition {
+export interface Iso3166CzeReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceRegistryEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166CzeReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceRegistryEntry.ObjectSet;
-    props: ComplianceRegistryEntry.Props;
-    linksType: ComplianceRegistryEntry.Links;
-    strictProps: ComplianceRegistryEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ComplianceRegistryEntry';
-    description: 'An entry in the market-entry compliance registry, linking entities to their obligations, verifications, and phase status.';
-    displayName: 'Compliance Registry Entry';
+    objectSet: Iso3166CzeReceipt.ObjectSet;
+    props: Iso3166CzeReceipt.Props;
+    linksType: Iso3166CzeReceipt.Links;
+    strictProps: Iso3166CzeReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166CzeReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-CZE.';
+    displayName: 'ISO3166-CZE Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface ComplianceRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedProcedures: $ObjectMetadata.Link<MarketEntryProcedure, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166CzeSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditTrailCount'
+       *   display name: 'CanonicalTargetId'
        */
-      auditTrailCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface ComplianceRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface ComplianceRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLocked'
+       *   display name: 'OntologyVerificationState'
        */
-      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ReceiptId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryKey'
+       *   display name: 'RepositoryAnchorId'
        */
-      registryKey: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface ComplianceRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceRegistryEntry';
+    rid: 'ri.Iso3166CzeReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceRegistryEntry = {
+export const Iso3166CzeReceipt = {
   type: 'object',
-  apiName: 'ComplianceRegistryEntry',
+  apiName: 'Iso3166CzeReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceRegistryEntry',
+    rid: 'ri.Iso3166CzeReceipt',
   },
-} satisfies ComplianceRegistryEntry & { internalDoNotUseMetadata: { rid: string } } as ComplianceRegistryEntry;
+} satisfies Iso3166CzeReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166CzeReceipt;
